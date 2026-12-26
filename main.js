@@ -1,7 +1,16 @@
-const { app, BrowserWindow, ipcMain, shell, screen } = require("electron");
+const { app, BrowserWindow, ipcMain, shell, screen, globalShortcut } = require("electron");
 const path = require("path");
 const { spawn } = require("child_process");
 let mainWindow;
+let quranWindow;
+
+function openQuranWindow() {
+  if (quranWindow && !quranWindow.isDestroyed()) { quranWindow.show(); quranWindow.focus(); return; }
+  quranWindow = new BrowserWindow({ width: 1000, height: 850, minWidth: 650, minHeight: 550, show: false, backgroundColor: "#081422", title: "القرآن الكريم — ساعة وذكر", autoHideMenuBar: true, webPreferences: { contextIsolation: true, nodeIntegration: false } });
+  quranWindow.loadFile("quran.html");
+  quranWindow.once("ready-to-show", () => { quranWindow.show(); quranWindow.focus(); });
+  quranWindow.on("closed", () => { quranWindow = null; });
+}
 
 function attachToWindowsDesktop(hwnd, width, height) {
   if (process.platform !== "win32") return;
@@ -79,9 +88,11 @@ function createWindow() {
 }
 app.whenReady().then(() => {
   createWindow();
+  globalShortcut.register("CommandOrControl+Alt+Q", openQuranWindow);
   app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
+app.on("will-quit", () => globalShortcut.unregisterAll());
 ipcMain.handle("open-external", async (_event, url) => {
   if (typeof url === "string" && /^https?:\/\//i.test(url)) await shell.openExternal(url);
 });
