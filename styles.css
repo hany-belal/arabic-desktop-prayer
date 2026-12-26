@@ -42,3 +42,39 @@ body[data-theme="sand"] .panel{background:linear-gradient(145deg,#352a25e8,#201c
 body[data-theme="emerald"] .panel{background:linear-gradient(145deg,#102f2be8,#091b20e8)}
 body[data-theme="violet"] .panel{background:linear-gradient(145deg,#28203fe8,#11172be8)}
 body[data-theme="midnight"] .panel{background:linear-gradient(145deg,#1b2946e8,#0c1427e8)}
+
+/* Live-wallpaper composition: widgets float over the background, not inside app cards */
+html,body{width:100%;height:100%;overflow:hidden}
+body{padding:0!important;background-attachment:fixed!important}
+.topbar,.desktop-shortcuts,.desktop-taskbar{display:none!important}
+.layout{width:100%;max-width:none;height:100vh;margin:0;padding:5vh 5vw 5vh 9vw;display:grid;grid-template-columns:minmax(250px,0.8fr) minmax(380px,1.2fr);grid-template-rows:minmax(250px,1fr) auto;gap:2vh 4vw;align-content:center}
+.panel,.hero,.next-prayer,.daily-note,.prayer-panel{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important}
+.hero{grid-column:2;grid-row:1;min-height:0;align-self:center;padding:0 2vw}
+.clock{font-size:clamp(100px,13vw,190px);letter-spacing:-.055em;font-weight:600;color:#f2fbff;text-shadow:0 8px 55px #0007,0 0 50px #9ee9ff25;margin-top:2vh}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:#d0e9f2;font-size:13px}
+.gregorian-date{font-size:clamp(17px,1.6vw,24px);color:#f1f7fc;margin-top:3vh;text-shadow:0 2px 12px #0008}
+.hijri-date{font-size:14px;color:#c3d8e4;margin-top:8px}
+.hero-divider{width:45%;margin:3vh auto 2vh;background:#ffffff35}
+.quote{font-size:clamp(18px,1.8vw,26px);text-shadow:0 2px 12px #0008}
+.hero-footer{font-size:13px;color:#d0e1eb;margin-top:14px;text-shadow:0 2px 12px #0008}
+.side-column{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.next-prayer,.daily-note{padding:0!important}
+.section-heading{font-size:14px;color:#e5f4fa;text-shadow:0 2px 12px #0008}
+.next-name{font-size:clamp(26px,3vw,42px);margin-top:12px;text-shadow:0 2px 16px #0008}
+.countdown{font-size:clamp(30px,3.4vw,48px);text-align:right;text-shadow:0 2px 16px #0008}
+.next-time{font-size:14px;color:#d1e4ec}
+.daily-note label{font-size:12px;color:#d6e7ef}
+.daily-note textarea{background:#07152255;border:1px solid #ffffff35;backdrop-filter:blur(10px);height:58px}
+.note-footer .muted{color:#d1e1e9}
+.prayer-panel{grid-column:1/-1;grid-row:2;padding:0!important;align-self:end}
+.prayer-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4vw;margin-top:12px}
+.prayer-item{background:#07152240;border:1px solid #ffffff25;backdrop-filter:blur(12px);border-radius:16px;padding:12px 8px;text-shadow:0 2px 10px #0008}
+.prayer-item.active{background:#36c7a42e;border-color:#70e8cd80}
+.prayer-name{color:#f0f8fc;font-size:13px}
+.prayer-time{font-size:clamp(14px,1.5vw,20px);color:#fff}
+.prayer-footnote{color:#d3e1e8}
+body[data-theme="sand"] .panel,body[data-theme="emerald"] .panel,body[data-theme="violet"] .panel,body[data-theme="midnight"] .panel{background:transparent!important}
+.modal{z-index:30;background:#020711c9;backdrop-filter:blur(12px)}
+.modal-card{background:#101d2deF!important;border:1px solid #ffffff24!important;border-radius:20px!important}
+@media(max-width:850px){.layout{padding:4vh 5vw;grid-template-columns:1fr;grid-template-rows:auto auto auto;overflow:auto;height:auto;min-height:100vh}.hero{grid-column:1;grid-row:1}.side-column{grid-column:1;grid-row:2;gap:3vh}.prayer-panel{grid-column:1;grid-row:3}.clock{font-size:clamp(76px,15vw,130px)}}
+@media(max-height:700px){.layout{padding-top:3vh;padding-bottom:3vh;gap:1vh 3vw}.clock{font-size:clamp(76px,10vw,130px)}.side-column{gap:2vh}.hero-divider{margin:1.5vh auto}.hero-footer{margin-top:10px}.prayer-list{margin-top:8px}.prayer-item{padding:7px 5px}}
