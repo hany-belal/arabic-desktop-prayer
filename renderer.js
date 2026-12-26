@@ -40,3 +40,5 @@ $("shortcut-settings")?.addEventListener("click",()=> $("settings-modal")?.class
 $("start-button")?.addEventListener("click",()=> $("settings-modal")?.classList.toggle("hidden"));
 updateTaskbarClock();
 setInterval(updateTaskbarClock,1000);
+
+$("shortcut-quran")?.addEventListener("click",()=>{ if(window.desktopApp?.openQuran) window.desktopApp.openQuran(); else window.open("quran.html","_blank"); });
