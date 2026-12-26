@@ -93,6 +93,7 @@ app.whenReady().then(() => {
 });
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
 app.on("will-quit", () => globalShortcut.unregisterAll());
+ipcMain.handle("open-quran", () => { openQuranWindow(); return true; });
 ipcMain.handle("open-external", async (_event, url) => {
   if (typeof url === "string" && /^https?:\/\//i.test(url)) await shell.openExternal(url);
 });
