@@ -27,3 +27,16 @@ if(startupToggle&&window.desktopApp){
     finally{startupToggle.disabled=false}
   });
 }
+
+function updateTaskbarClock(){
+  const now=new Date();
+  const time=$("taskbar-time"),date=$("taskbar-date");
+  if(time)time.textContent=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",hour12:true}).format(now);
+  if(date)date.textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"short",day:"numeric",month:"short"}).format(now);
+}
+$("shortcut-prayers")?.addEventListener("click",()=> $("prayer-list")?.closest(".prayer-panel")?.scrollIntoView({behavior:"smooth",block:"center"}));
+$("shortcut-notes")?.addEventListener("click",()=>{ $("note")?.focus(); $("note")?.scrollIntoView({behavior:"smooth",block:"center"}); });
+$("shortcut-settings")?.addEventListener("click",()=> $("settings-modal")?.classList.remove("hidden"));
+$("start-button")?.addEventListener("click",()=> $("settings-modal")?.classList.toggle("hidden"));
+updateTaskbarClock();
+setInterval(updateTaskbarClock,1000);
