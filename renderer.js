@@ -13,3 +13,17 @@ function updateCountdown(now){if(!times)return;let key=prayerNames.filter(([k])=
 $("settings-button").addEventListener("click",()=>$("settings-modal").classList.remove("hidden"));$("close-settings").addEventListener("click",()=>$("settings-modal").classList.add("hidden"));
 $("save-settings").addEventListener("click",()=>{const lat=+$("latitude").value,lon=+$("longitude").value;if(!Number.isFinite(lat)||lat< -90||lat>90||!Number.isFinite(lon)||lon< -180||lon>180){alert("راجع خط العرض والطول.");return}settings={city:$("city").value.trim()||"مدينتي",latitude:lat,longitude:lon,method:$("method").value,arabicDigits:$("use-arabic-digits").checked};localStorage.setItem("settings",JSON.stringify(settings));$("location-label").textContent=settings.city+" — مواقيت محلية";$("settings-modal").classList.add("hidden");calculatePrayers();tickClock()});
 $("save-note").addEventListener("click",()=>{localStorage.setItem("daily-note",$("note").value);$("note-feedback").textContent="اتحفظت الملاحظة على الجهاز ✓"});$("note").value=localStorage.getItem("daily-note")||"";loadSettings();calculatePrayers();tickClock();setInterval(tickClock,1000);setInterval(calculatePrayers,60000);
+const startupToggle=$("launch-at-login");
+const startupFeedback=$("startup-feedback");
+if(startupToggle&&window.desktopApp){
+  window.desktopApp.getStartupSetting().then(enabled=>{startupToggle.checked=Boolean(enabled)}).catch(()=>{});
+  startupToggle.addEventListener("change",async()=>{
+    startupToggle.disabled=true;
+    try{
+      const result=await window.desktopApp.setStartupSetting(startupToggle.checked);
+      if(result&&result.ok){startupFeedback.textContent=startupToggle.checked?"هيفتح تلقائيًا مع دخول ويندوز ✓":"تم إيقاف التشغيل التلقائي ✓"}
+      else{startupToggle.checked=false;startupFeedback.textContent=result?.message||"تعذّر تغيير إعداد التشغيل التلقائي."}
+    }catch{startupFeedback.textContent="تعذّر تغيير إعداد التشغيل التلقائي."}
+    finally{startupToggle.disabled=false}
+  });
+}
