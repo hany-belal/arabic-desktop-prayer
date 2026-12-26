@@ -32,3 +32,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #taskbar-time{font-size:13px;font-weight:700;direction:ltr}
 @media(max-width:900px){.desktop-shortcuts{left:8px;top:82px;gap:6px}.desktop-shortcut{width:66px;font-size:9px}.shortcut-icon{width:36px;height:36px}.layout{margin-top:18px;padding-left:78px;padding-right:12px}.prayer-list{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.topbar{padding:0 12px}.top-actions #location-label{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.desktop-shortcuts{left:4px;top:78px;width:56px}.desktop-shortcut{width:54px;font-size:8px}.shortcut-icon{width:31px;height:31px;font-size:18px}.layout{padding-left:58px;padding-right:8px}.hero{min-height:290px}.clock{font-size:60px}.taskbar-app{padding:0 7px}.taskbar-status{gap:6px}.desktop-taskbar{padding:0 8px;gap:6px}.start-button{min-width:66px}}
+
+body[data-theme="aurora"]{background:radial-gradient(ellipse at 72% 18%,#285c6b 0%,transparent 34%),radial-gradient(ellipse at 18% 72%,#203b70 0%,transparent 42%),linear-gradient(135deg,#081422,#102b3a 48%,#080f20)}
+body[data-theme="midnight"]{background:radial-gradient(ellipse at 80% 10%,#304c8a 0%,transparent 38%),radial-gradient(ellipse at 10% 85%,#18264f 0%,transparent 42%),linear-gradient(135deg,#050914,#10182f 52%,#060b18)}
+body[data-theme="emerald"]{background:radial-gradient(ellipse at 78% 15%,#286a58 0%,transparent 38%),radial-gradient(ellipse at 15% 80%,#163f46 0%,transparent 44%),linear-gradient(135deg,#061713,#102f2c 50%,#07121b)}
+body[data-theme="sand"]{background:radial-gradient(ellipse at 80% 15%,#97734b 0%,transparent 36%),radial-gradient(ellipse at 12% 80%,#5d463e 0%,transparent 44%),linear-gradient(135deg,#201a19,#3d3028 50%,#16151a)}
+body[data-theme="violet"]{background:radial-gradient(ellipse at 75% 12%,#60448c 0%,transparent 36%),radial-gradient(ellipse at 12% 85%,#273e78 0%,transparent 42%),linear-gradient(135deg,#100d20,#241b3d 50%,#0b1020)}
+body[data-theme="sand"] .panel{background:linear-gradient(145deg,#352a25e8,#201c1be8);border-color:#f8d9b01c}
+body[data-theme="emerald"] .panel{background:linear-gradient(145deg,#102f2be8,#091b20e8)}
+body[data-theme="violet"] .panel{background:linear-gradient(145deg,#28203fe8,#11172be8)}
+body[data-theme="midnight"] .panel{background:linear-gradient(145deg,#1b2946e8,#0c1427e8)}
